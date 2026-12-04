@@ -29,9 +29,6 @@ Item {
     property var trash: null
     property var deskIds: []
     property var hitRegions: []
-    // Peeled sheets currently hovered, edited, dragged or resized. The desk only
-    // asks for keyboard focus while one is, so it never holds focus otherwise.
-    property int activeLoose: 0
     property int settingsRevision: 0
     // Pointer gestures that start on the stack surface. The stack itself never
     // moves mid-gesture, so its local coordinates stay stable; the desk surface
@@ -922,7 +919,7 @@ Item {
         WlrLayershell.namespace: "dms:sticky-notes-desk"
         WlrLayershell.layer: WlrLayer.Bottom
         WlrLayershell.exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.keyboardFocus: PopoutManager.screenshotActive || root.activeLoose === 0 ? WlrKeyboardFocus.None : WlrKeyboardFocus.OnDemand
+        WlrLayershell.keyboardFocus: PopoutManager.screenshotActive ? WlrKeyboardFocus.None : WlrKeyboardFocus.OnDemand
 
         anchors {
             left: true
@@ -944,7 +941,6 @@ Item {
                 property bool dragging: false
                 property bool sizing: false
                 property Region hit
-                property bool counted: false
 
                 function raise() {
                     if ((note.z || 0) < root.topZ())
@@ -969,12 +965,6 @@ Item {
                     });
                 }
 
-                onActiveChanged: {
-                    if (active !== counted) {
-                        counted = active;
-                        root.activeLoose += active ? 1 : -1;
-                    }
-                }
                 x: root.clampToArea(note ? note.x : 100, note ? note.y : 100, width, height).x
                 y: root.clampToArea(note ? note.x : 100, note ? note.y : 100, width, height).y
                 width: note ? (note.w || root.sheetWidth) : root.sheetWidth
@@ -995,14 +985,9 @@ Item {
                     looseEditor.syncing = false;
                     root.hitRegions = root.hitRegions.concat([hit]);
                 }
-                Component.onDestruction: {
-                    if (counted)
-                        root.activeLoose -= 1;
-
-                    root.hitRegions = root.hitRegions.filter((r) => {
-                        return r !== hit;
-                    });
-                }
+                Component.onDestruction: root.hitRegions = root.hitRegions.filter((r) => {
+                    return r !== hit;
+                })
 
                 HoverHandler {
                     id: looseHover
