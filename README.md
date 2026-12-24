@@ -8,7 +8,11 @@ A desktop stack of paper notes. Click the sheet and start typing; an empty stack
 - **Bottom row**: paper color, font (handwriting, your shell font, or your monospace font), and delete. Deleting shows **Undo** for a few seconds instead of asking for confirmation.
 - **Folded corner**: drag it to peel the top sheet off and drop it anywhere on the desktop, or click it to place the sheet beside the stack.
 
-Peeled sheets sit on the desktop and are edited directly by clicking. Drag a sheet's top band to move it, drag its bottom-right corner to resize it, and drop it on the stack (or press the stack icon) to put it back. Escape leaves the editor. Edits save automatically.
+Peeled sheets sit on the desktop, size themselves to fit their content, and are edited directly by clicking. Drag a sheet's top band to move it, and drop it on the stack (or press the stack icon) to put it back. Escape leaves the editor. Edits save automatically.
+
+A note is stored as plain text. The eye button on the top band (or Ctrl+M) renders it as Markdown (headings, emphasis, lists, task lists, tables, code blocks and links). In the rendered view, click a task-list checkbox to toggle it; click anywhere else on the rendered sheet to edit its source, and Escape returns to the rendered view. The stack keeps the size configured in Dux; only peeled sheets auto-size.
+
+Peeled notes can be tied together with red strings. Middle-click a point on a peeled note to start a pin, then middle-click another point (on the same or another peeled note) to tie a string; middle-clicking an existing pin reuses it, and Escape (or middle-clicking the pending pin again) cancels the pending endpoint. Left-clicking an existing pin selects it for the same pairing. Drag a pin to move that endpoint on its note; double-click a pin to remove it, its strings, and any endpoints left without strings. Strings sag with a slight sway and follow the notes while dragged. Connections belong to peeled notes only.
 
 ## Installation
 
